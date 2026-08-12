@@ -1,0 +1,91 @@
+module automatic_door_controller (
+    input  wire clk,
+    input  wire reset,
+    input  wire motion_sensor,
+    input  wire fully_open,
+    input  wire fully_closed,
+
+    output reg door_open,
+    output reg door_close
+);
+
+    // State definitions
+    parameter IDLE    = 2'b00;
+    parameter OPENING = 2'b01;
+    parameter OPEN    = 2'b10;
+    parameter CLOSING = 2'b11;
+
+    reg [1:0] current_state, next_state;
+
+    // State register
+    always @(posedge clk or posedge reset) begin
+        if (reset)
+            current_state <= IDLE;
+        else
+            current_state <= next_state;
+    end
+
+    // Next-state logic
+    always @(*) begin
+        case (current_state)
+
+            IDLE: begin
+                if (motion_sensor)
+                    next_state = OPENING;
+                else
+                    next_state = IDLE;
+            end
+
+            OPENING: begin
+                if (fully_open)
+                    next_state = OPEN;
+                else
+                    next_state = OPENING;
+            end
+
+            OPEN: begin
+                if (!motion_sensor)
+                    next_state = CLOSING;
+                else
+                    next_state = OPEN;
+            end
+
+            CLOSING: begin
+                if (motion_sensor)
+                    next_state = OPENING;
+                else if (fully_closed)
+                    next_state = IDLE;
+                else
+                    next_state = CLOSING;
+            end
+
+            default:
+                next_state = IDLE;
+
+        endcase
+    end
+
+    // Output logic
+    always @(*) begin
+        door_open  = 1'b0;
+        door_close = 1'b0;
+
+        case (current_state)
+
+            OPENING: begin
+                door_open = 1'b1;
+            end
+
+            CLOSING: begin
+                door_close = 1'b1;
+            end
+
+            default: begin
+                door_open  = 1'b0;
+                door_close = 1'b0;
+            end
+
+        endcase
+    end
+
+endmodule

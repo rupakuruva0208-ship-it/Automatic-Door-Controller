@@ -1,0 +1,90 @@
+`timescale 1ns/1ps
+
+module automatic_door_controller_tb;
+
+    reg clk;
+    reg reset;
+    reg motion_sensor;
+    reg fully_open;
+    reg fully_closed;
+
+    wire door_open;
+    wire door_close;
+
+    // Instantiate DUT
+    automatic_door_controller uut (
+        .clk(clk),
+        .reset(reset),
+        .motion_sensor(motion_sensor),
+        .fully_open(fully_open),
+        .fully_closed(fully_closed),
+        .door_open(door_open),
+        .door_close(door_close)
+    );
+
+    // Clock generation
+    always #5 clk = ~clk;
+
+    initial begin
+
+        // Initialize
+        clk = 0;
+        reset = 1;
+        motion_sensor = 0;
+        fully_open = 0;
+        fully_closed = 1;
+
+        #10;
+        reset = 0;
+
+        // Person detected
+        #10;
+        motion_sensor = 1;
+        fully_closed = 0;
+
+        // Door opening
+        #20;
+        fully_open = 1;
+
+        // Door fully open
+        #20;
+        motion_sensor = 0;
+        fully_open = 1;
+
+        // Door starts closing
+        #20;
+        fully_open = 0;
+
+        // Door fully closed
+        #20;
+        fully_closed = 1;
+
+        // Person detected again
+        #20;
+        motion_sensor = 1;
+        fully_closed = 0;
+
+        // Door opens again
+        #20;
+        fully_open = 1;
+
+        #20;
+
+        $finish;
+    end
+
+    // Monitor signals
+    initial begin
+        $monitor(
+            "Time=%0t | Reset=%b Motion=%b OpenSensor=%b CloseSensor=%b | DoorOpen=%b DoorClose=%b",
+            $time,
+            reset,
+            motion_sensor,
+            fully_open,
+            fully_closed,
+            door_open,
+            door_close
+        );
+    end
+
+endmodule

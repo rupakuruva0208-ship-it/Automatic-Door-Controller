@@ -1,0 +1,9 @@
+Time=0   | Reset=1 Motion=0 OpenSensor=0 CloseSensor=1 | DoorOpen=0 DoorClose=0
+Time=10  | Reset=0 Motion=0 OpenSensor=0 CloseSensor=1 | DoorOpen=0 DoorClose=0
+Time=20  | Reset=0 Motion=1 OpenSensor=0 CloseSensor=0 | DoorOpen=1 DoorClose=0
+Time=40  | Reset=0 Motion=1 OpenSensor=1 CloseSensor=0 | DoorOpen=0 DoorClose=0
+Time=60  | Reset=0 Motion=0 OpenSensor=1 CloseSensor=0 | DoorOpen=0 DoorClose=1
+Time=80  | Reset=0 Motion=0 OpenSensor=0 CloseSensor=0 | DoorOpen=0 DoorClose=1
+Time=100 | Reset=0 Motion=0 OpenSensor=0 CloseSensor=1 | DoorOpen=0 DoorClose=0
+Time=120 | Reset=0 Motion=1 OpenSensor=0 CloseSensor=0 | DoorOpen=1 DoorClose=0
+Time=140 | Reset=0 Motion=1 OpenSensor=1 CloseSensor=0 | DoorOpen=0 DoorClose=0

@@ -1,0 +1,134 @@
+# 🚪 Automatic Door Controller using Verilog
+
+## 📌 Project Overview
+
+The **Automatic Door Controller** is a digital system designed using **Verilog HDL** to control an automatic door based on motion detection and door-position sensors.
+
+When a person is detected, the controller opens the door. Once the person leaves, the controller closes the door automatically. If a person is detected while the door is closing, the controller immediately starts opening the door again.
+
+This project demonstrates the use of a **Finite State Machine (FSM)** in Verilog.
+
+## 🎯 Objectives
+
+* Design an automatic door controller using Verilog HDL.
+* Implement an FSM-based control system.
+* Detect a person using a motion sensor.
+* Control door opening and closing.
+* Use sensors to detect fully-open and fully-closed positions.
+* Verify the design using a Verilog testbench.
+
+## 🧠 FSM States
+
+The controller contains four states:
+
+| State     | Description               |
+| --------- | ------------------------- |
+| `IDLE`    | Door is stationary/closed |
+| `OPENING` | Door is opening           |
+| `OPEN`    | Door is completely open   |
+| `CLOSING` | Door is closing           |
+
+### State Flow
+
+```text
+                 Motion Detected
+        +----------------------------+
+        |                            |
+        v                            |
+      IDLE -----> OPENING -----> OPEN
+        ^                           |
+        |                           |
+        +------ CLOSING <-----------+
+               No Motion
+
+If motion is detected during CLOSING:
+CLOSING → OPENING
+```
+
+## 🔌 Inputs
+
+| Input           | Description                         |
+| --------------- | ----------------------------------- |
+| `clk`           | System clock                        |
+| `reset`         | Resets the controller               |
+| `motion_sensor` | Detects a person                    |
+| `fully_open`    | Indicates door is completely open   |
+| `fully_closed`  | Indicates door is completely closed |
+
+## 📤 Outputs
+
+| Output       | Description                     |
+| ------------ | ------------------------------- |
+| `door_open`  | High when the door should open  |
+| `door_close` | High when the door should close |
+
+## ⚙️ Working
+
+1. After reset, the controller starts in the `IDLE` state.
+2. When the motion sensor detects a person, the controller enters `OPENING`.
+3. `door_open` becomes `1`.
+4. When the `fully_open` sensor becomes active, the controller enters the `OPEN` state.
+5. When no person is detected, the controller enters `CLOSING`.
+6. `door_close` becomes `1`.
+7. When the `fully_closed` sensor becomes active, the controller returns to `IDLE`.
+8. If motion is detected while closing, the controller returns to `OPENING`.
+
+## 🛠️ Tools
+
+* Verilog HDL
+* Icarus Verilog / ModelSim / Vivado
+* GTKWave for waveform visualization
+* GitHub
+
+## 📂 Project Structure
+
+```text
+Automatic-Door-Controller/
+│
+├── automatic_door_controller.v
+├── automatic_door_controller_tb.v
+└── README.md
+```
+
+## 🧪 Simulation
+
+The testbench generates a clock and applies different sensor conditions to verify:
+
+* Reset operation
+* Person detection
+* Door opening
+* Fully-open detection
+* Door closing
+* Fully-closed detection
+* Reopening when motion is detected
+
+## 📊 Expected Result
+
+The controller correctly controls the door according to the sensor inputs.
+
+```text
+Motion Detected
+      ↓
+   OPENING
+      ↓
+ Fully Open
+      ↓
+     OPEN
+      ↓
+ No Motion
+      ↓
+   CLOSING
+      ↓
+Fully Closed
+      ↓
+     IDLE
+```
+
+## 🚀 Future Improvements
+
+* Add an automatic timer for the open state.
+* Add obstacle detection.
+* Add emergency-stop functionality.
+* Add LCD/display status.
+* Implement the design on an FPGA board.
+* Connect the controller to real motor-driver hardware.
